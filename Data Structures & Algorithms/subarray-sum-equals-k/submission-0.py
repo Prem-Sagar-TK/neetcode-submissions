@@ -1,0 +1,10 @@
+class Solution:
+    def subarraySum(self, nums: List[int], k: int) -> int:
+        count = 0
+        prefix = 0
+        seen = {0: 1}          # prefix sum -> how many times it has appeared
+        for x in nums:
+            prefix += x
+            count += seen.get(prefix - k, 0)
+            seen[prefix] = seen.get(prefix, 0) + 1
+        return count
